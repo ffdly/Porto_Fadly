@@ -1,5 +1,5 @@
 /* ============================================================
-   Wans. — Animated WebGL Silk Wave Shader + Reveal Interactions
+   Wans. — Animated WebGL Silk Wave Shader + Reveal Interactions.
    ============================================================ */
 
 (function () {
