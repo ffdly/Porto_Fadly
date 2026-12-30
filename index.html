@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wans. — Content Maker / Video Editor</title>
+  <meta name="description" content="I make visual stories that move quickly, linger longer, and give attention somewhere to go." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23ff6448'/%3E%3Ctext x='32' y='43' font-family='Inter,sans-serif' font-weight='800' font-size='34' text-anchor='middle' fill='%2310181d'%3EW%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=M+PLUS+1+Code:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="shader-bg" aria-hidden="true"></canvas>
+
+  <div class="page-wrapper">
+    <!-- Navigation Bar -->
+    <div class="nav-outer">
+      <nav class="navbar" aria-label="Primary navigation">
+        <a href="#home" class="brand" id="nav-brand">
+          <span class="brand-badge">W</span>
+          <span class="brand-text">Wans.</span>
+        </a>
+        <ul class="nav-links">
+          <li><a href="#home" id="nav-home">HOME</a></li>
+          <li class="nav-hide-mobile"><a href="#about" id="nav-about">ABOUT</a></li>
+          <li class="nav-hide-mobile"><a href="#education" id="nav-education">EDUCATION</a></li>
+          <li><a href="#job-experience" id="nav-experience">EXPERIENCE</a></li>
+          <li><a href="#projects" id="nav-projects">PROJECTS</a></li>
+          <li><a href="#contact" id="nav-contact">CONTACT</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <!-- Hero Section -->
+    <header id="home" class="hero">
+      <div class="hero-meta">
+        <span class="section-label">CONTENT MAKER / VIDEO EDITOR</span>
+        <span class="hero-location">JAKARTA, ID — 2026</span>
+      </div>
+      <p class="hero-intro">
+        I make visual stories that move quickly, linger longer, and give attention somewhere to go.
+      </p>
+      <h1 class="hero-title">Wans.</h1>
+      <a href="#projects" class="hero-cta" id="hero-cta">
+        <span class="hero-cta-circle" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="7" cy="7" r="6" stroke="#F2F0E9" stroke-width="1" />
+          </svg>
+        </span>
+        <span>Tap to see the work</span>
+      </a>
+    </header>
+
+    <main class="container">
+      <!-- About Section -->
+      <section id="about" class="about reveal">
+        <div class="about-left">
+          <span class="section-label">ABOUT / 01</span>
+          <p class="side-note">
+            IDEAS ARE EVERYWHERE. THE EDIT IS WHERE THEY BECOME YOURS.
+          </p>
+        </div>
+        <div class="about-right">
+          <h2 class="about-headline">
+            Creating content that captures attention, tells meaningful stories, and brings ideas to life through creative visuals, engaging edits, and authentic storytelling.
+          </h2>
+          <div class="about-skills">
+            <span>Editing</span>
+            <span>Motion</span>
+            <span>Visual direction</span>
+            <span>Story</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Education Section -->
+      <section id="education" class="cards-section reveal">
+        <div class="cards-section-left">
+          <span class="section-label">EDUCATION AND ACTIVITIES / 02</span>
+          <p class="side-note">STILL LEARNING, STILL COLLECTING REFERENCES.</p>
+        </div>
+        <div class="cards-row">
+          <article class="info-card">
+            <span class="card-period">2025 — PRESENT</span>
+            <div class="card-logo-wrap">
+              <img src="assets/telkom-logo.png" alt="Telkom University Jakarta logo" class="card-logo-telkom" />
+            </div>
+            <h2 class="card-title">Telkom University Jakarta.</h2>
+            <div class="card-body">
+              <p>Studying Teknologi-Informasi.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Job / Experience Section -->
+      <section id="job-experience" class="cards-section reveal">
+        <div class="cards-section-left">
+          <span class="section-label">JOB/EXPERIENCE / 03</span>
+        </div>
+        <div class="cards-row">
+          <article class="info-card exp-card">
+            <span class="card-period">2026 — 2027</span>
+            <div class="card-logo-wrap">
+              <img src="assets/hmit-logo.png" alt="HMIT TUJKT logo" class="card-logo-hmit" />
+            </div>
+            <h2 class="card-title">HMIT TUJKT</h2>
+            <div class="card-body">
+              <p>Telkom University Student Association</p>
+              <p>as head of department KOMINFO</p>
+            </div>
+          </article>
+
+          <article class="info-card exp-card">
+            <span class="card-period">2026 — 2027</span>
+            <div class="card-logo-wrap">
+              <img src="assets/gdgoc-logo.jpg" alt="GDGOC TUJ logo" class="card-logo-gdgoc" />
+            </div>
+            <h2 class="card-title">GDGOC TUJ</h2>
+            <div class="card-body">
+              <p>Telkom University Google Developer Group On Campus as Core Team of OPERATOR</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Projects Section -->
+      <section id="projects" class="projects reveal">
+        <div class="projects-header">
+          <div class="projects-header-left">
+            <span class="section-label">SELECTED WORK / 04</span>
+            <h2 class="projects-title">Current projects.</h2>
+          </div>
+          <p class="projects-subtitle">
+            A living archive of edits, experiments, and stories made with good people.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project 01 -->
+          <article class="project-card">
+            <div class="project-cover">
+              <img src="assets/project-blue.png" alt="" />
+              <div class="project-cover-content">
+                <span class="project-archive">01 / WANS ARCHIVE / HMIT INFOBYTE</span>
+                <h3 class="project-name">AI Tools for Front-End</h3>
+              </div>
+            </div>
+            <div class="project-meta">
+              <p class="project-desc">
+                A quick visual guide to the AI tools helping front-end developers move from idea to interface.
+              </p>
+              <a
+                href="https://www.instagram.com/reel/Dch88W2xwAH/?utm_source=ig_web_copy_link&stkn=NTc4MTIwNjQ2YQ=="
+                target="_blank"
+                rel="noopener noreferrer"
+                class="ig-pill"
+                id="project-link-01"
+                aria-label="Watch AI Tools for Front-End on Instagram"
+              >
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Project 02 -->
+          <article class="project-card">
+            <div class="project-cover">
+              <img src="assets/project-blue.png" alt="" />
+              <div class="project-cover-content">
+                <span class="project-archive">02 / WANS ARCHIVE / HMIT INFOBYTE</span>
+                <h3 class="project-name">Visual Studio Code extensions</h3>
+              </div>
+            </div>
+            <div class="project-meta">
+              <p class="project-desc">
+                A playful, practical edit about the tools every visual creator should keep close.
+              </p>
+              <a
+                href="https://www.instagram.com/reel/DbZ7NzxRcsO/?utm_source=ig_web_copy_link&stkn=MzRlODBiNWFlZA=="
+                target="_blank"
+                rel="noopener noreferrer"
+                class="ig-pill"
+                id="project-link-02"
+                aria-label="Watch Visual Studio Code extensions on Instagram"
+              >
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Project 03 -->
+          <article class="project-card">
+            <div class="project-cover" style="background-color:#050607;">
+              <img src="assets/project-black.jpg" alt="" />
+              <div class="project-cover-content">
+                <span class="project-archive">03 / WANS ARCHIVE / CREATIVE PROJECT</span>
+                <h3 class="project-name">Buka Puasa Bersama Prodi TI</h3>
+              </div>
+            </div>
+            <div class="project-meta">
+              <p class="project-desc">
+                A Ramadan story made with warmth, energy, and room for every frame.
+              </p>
+              <a
+                href="https://www.instagram.com/reel/DVkbLUGEQXG/?utm_source=ig_web_copy_link&stkn=MzRlODBiNWFlZA=="
+                target="_blank"
+                rel="noopener noreferrer"
+                class="ig-pill"
+                id="project-link-03"
+                aria-label="Watch Buka Puasa Bersama Prodi TI on Instagram"
+              >
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Project 04 -->
+          <article class="project-card">
+            <div class="project-cover">
+              <img src="assets/project-blue.png" alt="" />
+              <div class="project-cover-content">
+                <span class="project-archive">04 / WANS ARCHIVE / HMIT INFOBYTE</span>
+                <h3 class="project-name">Cyber Security</h3>
+              </div>
+            </div>
+            <div class="project-meta">
+              <p class="project-desc">
+                Video about tools and career prospects about cyber security
+              </p>
+              <a
+                href="https://www.instagram.com/reel/DeeIbxnI4DB/?utm_source=ig_web_copy_link&rpxt=MzRlODBiNWFlZA==&srtk=MzRlODBiNWFlZA=="
+                target="_blank"
+                rel="noopener noreferrer"
+                class="ig-pill"
+                id="project-link-04"
+                aria-label="Watch Cyber Security on Instagram"
+              >
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Project 05 -->
+          <article class="project-card">
+            <div class="project-cover">
+              <img src="assets/project-blue.png" alt="" />
+              <div class="project-cover-content">
+                <span class="project-archive">05 / WANS ARCHIVE / HMIT INFOBYTE</span>
+                <h3 class="project-name">Insight About IOT</h3>
+              </div>
+            </div>
+            <div class="project-meta">
+              <p class="project-desc">
+                Video about tools and career prospects about IOT
+              </p>
+              <a
+                href="https://www.instagram.com/reel/Dd8oeEkTHY7/?utm_source=ig_web_copy_link&srtk=NTc4MTIwNjQ2YQ=="
+                target="_blank"
+                rel="noopener noreferrer"
+                class="ig-pill"
+                id="project-link-05"
+                aria-label="Watch Insight About IOT on Instagram"
+              >
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Project 06 (Coming Soon) -->
+          <article class="project-card coming-soon">
+            <div class="coming-soon-cover">
+              <span class="project-archive">0? / WANS ARCHIVE</span>
+              <h3 class="coming-soon-title">Coming soon</h3>
+            </div>
+            <div class="project-meta">
+              <p class="project-desc">A new visual story is taking shape.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Contact Section -->
+      <section id="contact" class="contact reveal">
+        <div class="contact-left">
+          <span class="section-label">CONTACT / 05</span>
+          <p class="side-note">
+            HAVE A STORY IN MIND? LET’S GIVE IT A SHAPE.
+          </p>
+        </div>
+        <div class="contact-right">
+          <h2 class="contact-headline">Let’s make something felt.</h2>
+          <div class="contact-actions">
+            <a href="mailto:fadly.nirwan17@gmail.com" class="contact-pill email-contact-pill" id="contact-email">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+              <span>Email</span>
+            </a>
+            <a
+              href="https://www.instagram.com/im_waans?stkn=dTE3ejZkaXlxcHg2"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="contact-pill ig-contact-pill"
+              id="contact-instagram"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+              <span>Instagram</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
