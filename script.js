@@ -175,4 +175,130 @@
   } else {
     revealItems.forEach((el) => el.classList.add('is-visible'));
   }
+
+  // ---------- 3. Sticky Navbar Scroll State & Active Link Spy ----------
+  const navOuter = document.getElementById('nav-outer');
+  const navLinks = Array.from(document.querySelectorAll('.nav-links a'));
+  const spySections = navLinks
+    .map((link) => {
+      const id = link.getAttribute('href');
+      return id && id.startsWith('#') ? document.querySelector(id) : null;
+    })
+    .filter(Boolean);
+
+  function updateNavOnScroll() {
+    if (navOuter) {
+      navOuter.classList.toggle('is-scrolled', window.scrollY > 24);
+    }
+    if (!spySections.length) return;
+    const scrollPos = window.scrollY + 180;
+    let currentId = spySections[0].id;
+    spySections.forEach((sec) => {
+      if (sec.offsetTop <= scrollPos) {
+        currentId = sec.id;
+      }
+    });
+    navLinks.forEach((link) => {
+      link.classList.toggle('is-active', link.getAttribute('href') === `#${currentId}`);
+    });
+  }
+
+  window.addEventListener('scroll', updateNavOnScroll, { passive: true });
+  updateNavOnScroll();
+
+  // ---------- 4. Project Category Tabs & Horizontal Carousel ----------
+  const tabs = Array.from(document.querySelectorAll('.category-tab'));
+  const panels = Array.from(document.querySelectorAll('.projects-track'));
+  const prevBtn = document.getElementById('carousel-prev');
+  const nextBtn = document.getElementById('carousel-next');
+
+  function getActivePanel() {
+    return panels.find((panel) => !panel.hidden) || panels[0];
+  }
+
+  function updateCarouselButtons() {
+    const active = getActivePanel();
+    if (!active || !prevBtn || !nextBtn) return;
+    const maxScroll = Math.max(0, active.scrollWidth - active.clientWidth);
+    prevBtn.disabled = active.scrollLeft <= 2;
+    nextBtn.disabled = maxScroll <= 2 || active.scrollLeft >= maxScroll - 2;
+  }
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const target = tab.getAttribute('data-category');
+      tabs.forEach((t) => {
+        const selected = t === tab;
+        t.classList.toggle('is-active', selected);
+        t.setAttribute('aria-selected', String(selected));
+      });
+      panels.forEach((panel) => {
+        const match = panel.getAttribute('data-panel') === target;
+        panel.hidden = !match;
+        panel.classList.toggle('is-active', match);
+        if (match) {
+          panel.scrollLeft = 0;
+        }
+      });
+      requestAnimationFrame(updateCarouselButtons);
+    });
+  });
+
+  if (prevBtn && nextBtn) {
+    prevBtn.addEventListener('click', () => {
+      const active = getActivePanel();
+      if (!active) return;
+      const step = Math.min(484, Math.max(280, active.clientWidth * 0.75));
+      active.scrollBy({ left: -step, behavior: 'smooth' });
+    });
+    nextBtn.addEventListener('click', () => {
+      const active = getActivePanel();
+      if (!active) return;
+      const step = Math.min(484, Math.max(280, active.clientWidth * 0.75));
+      active.scrollBy({ left: step, behavior: 'smooth' });
+    });
+  }
+
+  panels.forEach((panel) => {
+    panel.addEventListener('scroll', updateCarouselButtons, { passive: true });
+
+    // Smooth mouse drag-to-scroll on desktop without breaking links
+    let isDown = false;
+    let startX = 0;
+    let startScroll = 0;
+    let moved = false;
+
+    panel.addEventListener('mousedown', (e) => {
+      if (e.button !== 0 || e.target.closest('a, button')) return;
+      isDown = true;
+      moved = false;
+      startX = e.pageX - panel.offsetLeft;
+      startScroll = panel.scrollLeft;
+      panel.classList.add('is-dragging');
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      if (!isDown) return;
+      const x = e.pageX - panel.offsetLeft;
+      const walk = x - startX;
+      if (Math.abs(walk) > 4) moved = true;
+      panel.scrollLeft = startScroll - walk * 1.15;
+    });
+
+    window.addEventListener('mouseup', () => {
+      if (!isDown) return;
+      isDown = false;
+      panel.classList.remove('is-dragging');
+    });
+
+    panel.addEventListener('click', (e) => {
+      if (moved) {
+        e.preventDefault();
+        moved = false;
+      }
+    });
+  });
+
+  window.addEventListener('resize', updateCarouselButtons);
+  updateCarouselButtons();
 })();

@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Wans. — Content Maker / Video Editor</title>
+  <title>Fadly. — Content Maker / Video Editor</title>
   <meta name="description" content="I make visual stories that move quickly, linger longer, and give attention somewhere to go." />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23ff6448'/%3E%3Ctext x='32' y='43' font-family='Inter,sans-serif' font-weight='800' font-size='34' text-anchor='middle' fill='%2310181d'%3EW%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23ff6448'/%3E%3Ctext x='32' y='43' font-family='Inter,sans-serif' font-weight='800' font-size='34' text-anchor='middle' fill='%2310181d'%3EF%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=M+PLUS+1+Code:wght@400;500&display=swap" rel="stylesheet" />
@@ -15,15 +15,15 @@
   <canvas id="shader-bg" aria-hidden="true"></canvas>
 
   <div class="page-wrapper">
-    <!-- Navigation Bar -->
-    <div class="nav-outer">
+    <!-- Navigation Bar (Sticky across all viewports) -->
+    <div class="nav-outer" id="nav-outer">
       <nav class="navbar" aria-label="Primary navigation">
         <a href="#home" class="brand" id="nav-brand">
-          <span class="brand-badge">W</span>
-          <span class="brand-text">Wans.</span>
+          <span class="brand-badge">F</span>
+          <span class="brand-text">Fadly.</span>
         </a>
         <ul class="nav-links">
-          <li><a href="#home" id="nav-home">HOME</a></li>
+          <li><a href="#home" id="nav-home" class="is-active">HOME</a></li>
           <li class="nav-hide-mobile"><a href="#about" id="nav-about">ABOUT</a></li>
           <li class="nav-hide-mobile"><a href="#education" id="nav-education">EDUCATION</a></li>
           <li><a href="#job-experience" id="nav-experience">EXPERIENCE</a></li>
@@ -42,7 +42,7 @@
       <p class="hero-intro">
         I make visual stories that move quickly, linger longer, and give attention somewhere to go.
       </p>
-      <h1 class="hero-title">Wans.</h1>
+      <h1 class="hero-title">Fadly.</h1>
       <a href="#projects" class="hero-cta" id="hero-cta">
         <span class="hero-cta-circle" aria-hidden="true">
           <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -138,13 +138,41 @@
           </p>
         </div>
 
-        <div class="projects-grid">
+        <!-- Category Tabs & Carousel Controls -->
+        <div class="projects-controls">
+          <div class="category-tabs" role="tablist" aria-label="Project categories">
+            <button type="button" class="category-tab is-active" role="tab" aria-selected="true" aria-controls="panel-video-content" id="tab-video-content" data-category="video-content">
+              Video Content
+            </button>
+            <button type="button" class="category-tab" role="tab" aria-selected="false" aria-controls="panel-photography" id="tab-photography" data-category="photography">
+              Photography
+            </button>
+            <button type="button" class="category-tab" role="tab" aria-selected="false" aria-controls="panel-videography" id="tab-videography" data-category="videography">
+              Videography
+            </button>
+          </div>
+          <div class="carousel-nav" aria-label="Scroll projects horizontally">
+            <button type="button" class="carousel-btn" id="carousel-prev" aria-label="Scroll left">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </button>
+            <button type="button" class="carousel-btn" id="carousel-next" aria-label="Scroll right">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Category: Video Content -->
+        <div class="projects-track is-active" id="panel-video-content" role="tabpanel" aria-labelledby="tab-video-content" data-panel="video-content">
           <!-- Project 01 -->
           <article class="project-card">
             <div class="project-cover">
               <img src="assets/project-blue.png" alt="" />
               <div class="project-cover-content">
-                <span class="project-archive">01 / WANS ARCHIVE / HMIT INFOBYTE</span>
+                <span class="project-archive">01 / FADLY ARCHIVE / HMIT INFOBYTE</span>
                 <h3 class="project-name">AI Tools for Front-End</h3>
               </div>
             </div>
@@ -174,7 +202,7 @@
             <div class="project-cover">
               <img src="assets/project-blue.png" alt="" />
               <div class="project-cover-content">
-                <span class="project-archive">02 / WANS ARCHIVE / HMIT INFOBYTE</span>
+                <span class="project-archive">02 / FADLY ARCHIVE / HMIT INFOBYTE</span>
                 <h3 class="project-name">Visual Studio Code extensions</h3>
               </div>
             </div>
@@ -204,7 +232,7 @@
             <div class="project-cover" style="background-color:#050607;">
               <img src="assets/project-black.jpg" alt="" />
               <div class="project-cover-content">
-                <span class="project-archive">03 / WANS ARCHIVE / CREATIVE PROJECT</span>
+                <span class="project-archive">03 / FADLY ARCHIVE / CREATIVE PROJECT</span>
                 <h3 class="project-name">Buka Puasa Bersama Prodi TI</h3>
               </div>
             </div>
@@ -234,7 +262,7 @@
             <div class="project-cover">
               <img src="assets/project-blue.png" alt="" />
               <div class="project-cover-content">
-                <span class="project-archive">04 / WANS ARCHIVE / HMIT INFOBYTE</span>
+                <span class="project-archive">04 / FADLY ARCHIVE / HMIT INFOBYTE</span>
                 <h3 class="project-name">Cyber Security</h3>
               </div>
             </div>
@@ -264,7 +292,7 @@
             <div class="project-cover">
               <img src="assets/project-blue.png" alt="" />
               <div class="project-cover-content">
-                <span class="project-archive">05 / WANS ARCHIVE / HMIT INFOBYTE</span>
+                <span class="project-archive">05 / FADLY ARCHIVE / HMIT INFOBYTE</span>
                 <h3 class="project-name">Insight About IOT</h3>
               </div>
             </div>
@@ -292,11 +320,55 @@
           <!-- Project 06 (Coming Soon) -->
           <article class="project-card coming-soon">
             <div class="coming-soon-cover">
-              <span class="project-archive">0? / WANS ARCHIVE</span>
+              <span class="project-archive">0? / FADLY ARCHIVE</span>
               <h3 class="coming-soon-title">Coming soon</h3>
             </div>
             <div class="project-meta">
               <p class="project-desc">A new visual story is taking shape.</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- Category: Photography (Coming Soon) -->
+        <div class="projects-track" id="panel-photography" role="tabpanel" aria-labelledby="tab-photography" data-panel="photography" hidden>
+          <article class="project-card coming-soon">
+            <div class="coming-soon-cover">
+              <span class="project-archive">01 / PHOTOGRAPHY</span>
+              <h3 class="coming-soon-title">Coming soon</h3>
+            </div>
+            <div class="project-meta">
+              <p class="project-desc">Curated stills, frames, and photo stories are on the way.</p>
+            </div>
+          </article>
+          <article class="project-card coming-soon">
+            <div class="coming-soon-cover">
+              <span class="project-archive">0? / PHOTOGRAPHY</span>
+              <h3 class="coming-soon-title">Coming soon</h3>
+            </div>
+            <div class="project-meta">
+              <p class="project-desc">Capturing light, texture, and honest moments.</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- Category: Videography (Coming Soon) -->
+        <div class="projects-track" id="panel-videography" role="tabpanel" aria-labelledby="tab-videography" data-panel="videography" hidden>
+          <article class="project-card coming-soon">
+            <div class="coming-soon-cover">
+              <span class="project-archive">01 / VIDEOGRAPHY</span>
+              <h3 class="coming-soon-title">Coming soon</h3>
+            </div>
+            <div class="project-meta">
+              <p class="project-desc">Motion pieces, reels, and cinematic visuals are in production.</p>
+            </div>
+          </article>
+          <article class="project-card coming-soon">
+            <div class="coming-soon-cover">
+              <span class="project-archive">0? / VIDEOGRAPHY</span>
+              <h3 class="coming-soon-title">Coming soon</h3>
+            </div>
+            <div class="project-meta">
+              <p class="project-desc">New visual sequences taking shape behind the lens.</p>
             </div>
           </article>
         </div>
